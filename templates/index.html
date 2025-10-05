@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask Template Example</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+
+        <h1>Welcome to Flask!</h1>
+
+        <div class="message">
+            <p>{{ message }}</p>
+            <p>Raw contacts list: {{ contacts }}</p>
+        </div>
+
+        <div class="contacts">
+            <h2>My Contacts:</h2>
+            <ul>
+                {% for contact in contacts %}
+                <li>{{ contact }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="form-section">
+            <h2>Enter your details</h2>
+            <form method="POST" action="/submit">
+                <label for="fname">First Name:</label>
+                <input type="text" name="fname" id="fname" required /><br>
+
+                <label for="lname">Last Name:</label>
+                <input type="text" name="lname" id="lname" required /><br>
+
+                <input type="submit" value="Submit">
+            </form>
+        </div>
+
+        <div class="links">
+            <h3>Quick Links:</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/user/John/25">Example User Profile</a></li>
+                <li><a href="/api/data">API Data (JSON)</a></li>
+                <li><a href="/set-cookie">Set Cookie Example</a></li>
+                <li><a href="/login-success">Login Example</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Post - Flask Example</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+
+        <h1>Blog Post</h1>
+
+        <article>
+            <h2>Welcome to My Blog</h2>
+            <p class="date">Published: October 5, 2025</p>
+
+            <p>
+                This is a sample blog post created with Flask. Flask is a lightweight
+                web framework for Python that makes it easy to build web applications.
+            </p>
+
+            <h3>Features of Flask:</h3>
+            <ul>
+                <li>Simple and easy to learn</li>
+                <li>Built-in development server</li>
+                <li>Jinja2 templating engine</li>
+                <li>RESTful request dispatching</li>
+                <li>Support for secure cookies (sessions)</li>
+                <li>Extensive documentation</li>
+            </ul>
+
+            <h3>Getting Started</h3>
+            <p>
+                To get started with Flask, you'll need to install it using pip:
+            </p>
+            <pre><code>pip install flask</code></pre>
+
+            <p>
+                Then create a simple app.py file with your routes and run it with:
+            </p>
+            <pre><code>python app.py</code></pre>
+        </article>
+
+        <div class="links">
+            <a href="/">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
