@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ tech_data.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <style>
+        .tech-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .tech-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .tech-header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .tech-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .tech-name {
+            color: #667eea;
+            font-size: 1.8em;
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+        .tech-category {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+        }
+        .tech-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .tech-why {
+            background: #f8f9fa;
+            border-left: 3px solid #667eea;
+            padding: 12px 15px;
+            margin-top: 15px;
+            border-radius: 3px;
+        }
+        .tech-why strong {
+            color: #667eea;
+        }
+        .navigation {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .navigation h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .navigation ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .navigation li {
+            display: inline-block;
+            margin: 0 10px 10px;
+        }
+        .navigation a {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .navigation a:hover {
+            background: #764ba2;
+        }
+        @media (max-width: 768px) {
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tech-container">
+        <div class="tech-header">
+            <h1>{{ tech_data.title }}</h1>
+        </div>
+
+        <div class="tech-grid">
+            {% for tech in tech_data.technologies %}
+            <div class="tech-card">
+                <h2 class="tech-name">{{ tech.name }}</h2>
+                <span class="tech-category">{{ tech.category }}</span>
+                <p class="tech-description">{{ tech.description }}</p>
+                <div class="tech-why">
+                    <strong>เหตุผลที่สนใจ:</strong> {{ tech.why }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="navigation">
+            <h3>เมนูอื่นๆ</h3>
+            <ul>
+                <li><a href="/">🏠 หน้าแรก</a></li>
+                <li><a href="/tech">💻 เทคโนโลยีที่สนใจ</a></li>
+                <li><a href="/myid">🎓 รหัสนักศึกษา</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -8,6 +8,8 @@ from flask import (
     make_response,
     jsonify,
 )
+from mylib import myfunc
+
 
 app = Flask(__name__)
 
@@ -25,9 +27,61 @@ app.config["SECRET_KEY"] = "your-secret-key-here"
 
 @app.route("/")
 def index():
-    message = "Hello Flask!"
-    contacts = ["Alice", "Bob", "Charlie"]
-    return render_template("index.html", message=message, contacts=contacts)
+    # หน้าแนะนำสถานที่ท่องเที่ยว
+    attraction = {
+        "name": "วัดพระแก้ว (Wat Phra Kaew)",
+        "location": "กรุงเทพมหานคร, ประเทศไทย",
+        "description": "วัดพระแก้วหรือวัดพระศรีรัตนศาสดาราม เป็นวัดที่มีความสำคัญทางประวัติศาสตร์และศิลปะวัฒนธรรมของไทย ตั้งอยู่ในพระบรมมหาราชวัง เป็นที่ประดิษฐานพระแก้วมรกต พระพุทธรูปคู่บ้านคู่เมืองของไทย",
+        "highlights": [
+            "พระแก้วมรกต - พระพุทธรูปศักดิ์สิทธิ์ที่สำคัญที่สุดของประเทศไทย",
+            "สถาปัตยกรรมไทยที่งดงามประณีต",
+            "จิตรกรรมฝาผนังเรื่องรามเกียรติ์",
+            "พระมณฑปทองคำและพระปรางค์ต่างๆ",
+        ],
+        "tips": "ควรแต่งกายสุภาพ ปกปิดไหล่และเข่า เปิดทุกวัน 8:30-15:30 น.",
+    }
+    return render_template("index.html", attraction=attraction)
+
+
+@app.route("/tech")
+def tech():
+    # หน้าแสดงข้อมูลเทคโนโลยีที่สนใจ
+    tech_interests = {
+        "title": "เทคโนโลยีที่สนใจ",
+        "technologies": [
+            {
+                "name": "Python",
+                "category": "Programming Language",
+                "description": "ภาษาโปรแกรมที่ใช้งานง่าย เหมาะสำหรับ Web Development, Data Science, และ AI/Machine Learning",
+                "why": "มีไลบรารีมากมาย เรียนรู้ง่าย และมีชุมชนขนาดใหญ่",
+            },
+            {
+                "name": "Flask",
+                "category": "Web Framework",
+                "description": "Web framework ขนาดเล็กแต่ทรงพลังสำหรับ Python เหมาะสำหรับการสร้าง Web Application และ API",
+                "why": "เรียนรู้ง่าย ยืดหยุ่น และเหมาะกับโปรเจกต์ทุกขนาด",
+            },
+            {
+                "name": "Machine Learning",
+                "category": "AI Technology",
+                "description": "เทคโนโลยีที่ให้คอมพิวเตอร์เรียนรู้จากข้อมูลและปรับปรุงประสิทธิภาพโดยอัตโนมัติ",
+                "why": "เป็นอนาคตของเทคโนโลยี มีการประยุกต์ใช้งานในหลายอุตสาหกรรม",
+            },
+            {
+                "name": "Docker",
+                "category": "DevOps Tool",
+                "description": "แพลตฟอร์มสำหรับการพัฒนา deploy และรันแอปพลิเคชันใน Container",
+                "why": "ทำให้การ deploy และจัดการแอปพลิเคชันง่ายและสม่ำเสมอ",
+            },
+        ],
+    }
+    return render_template("tech.html", tech_data=tech_interests)
+
+
+@app.route("/myid")
+def my_id():
+    # แสดงรหัสนักศึกษา (ไม่ต้องเป็นหน้าเว็บ)
+    return "68130712"
 
 
 @app.route("/blog")
@@ -81,6 +135,34 @@ def submit_form():
 
         return f"Success! Received: {first_name} {last_name}"
     return render_template("index.html")
+
+
+# Mylip library usage example
+@app.route("/draw/<int:num>")
+def draw_stars(num):
+    try:
+        turns = num  # Number of iterations to draw
+        results = []
+        for i in range(1, turns + 1):
+            result = myfunc(" (\_/)", i)
+            result1 = myfunc("( •_•)", i)
+            result2 = myfunc("/ > > ", i)
+
+            # Still print to console for debugging
+            print(result)
+            print(result1)
+            print(result2)
+
+            # Collect results for display
+            results.append({
+                'line1': result,
+                'line2': result1,
+                'line3': result2
+            })
+
+        return render_template("draw.html", num=num, results=results)
+    except Exception as e:
+        return str(e), 400
 
 
 if __name__ == "__main__":

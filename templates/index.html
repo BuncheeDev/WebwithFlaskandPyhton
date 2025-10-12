@@ -1,53 +1,165 @@
 <!DOCTYPE html>
-<html>
+<html lang="th">
+
 <head>
-    <title>Flask Template Example</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สถานที่ท่องเที่ยวแนะนำ - {{ attraction.name }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <style>
+        .attraction-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .attraction-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .attraction-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+
+        .location {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .description {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.8;
+        }
+
+        .highlights {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlights h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .highlights ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .highlights li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .highlights li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .tips {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        .tips strong {
+            color: #856404;
+        }
+
+        .navigation {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navigation h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .navigation ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .navigation li {
+            display: inline-block;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+
+        .navigation a {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .navigation a:hover {
+            background: #764ba2;
+        }
+    </style>
 </head>
+
 <body>
-    <div class="container">
-        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
-
-        <h1>Welcome to Flask!</h1>
-
-        <div class="message">
-            <p>{{ message }}</p>
-            <p>Raw contacts list: {{ contacts }}</p>
+    <div class="attraction-container">
+        <div class="attraction-header">
+            <h1>{{ attraction.name }}</h1>
+            <div class="location">📍 {{ attraction.location }}</div>
         </div>
 
-        <div class="contacts">
-            <h2>My Contacts:</h2>
+        <div class="description">
+            <h2>เกี่ยวกับสถานที่</h2>
+            <p>{{ attraction.description }}</p>
+        </div>
+
+        <div class="highlights">
+            <h2>ไฮไลท์ที่ไม่ควรพลาด</h2>
             <ul>
-                {% for contact in contacts %}
-                <li>{{ contact }}</li>
+                {% for highlight in attraction.highlights %}
+                <li>{{ highlight }}</li>
                 {% endfor %}
             </ul>
         </div>
 
-        <div class="form-section">
-            <h2>Enter your details</h2>
-            <form method="POST" action="/submit">
-                <label for="fname">First Name:</label>
-                <input type="text" name="fname" id="fname" required /><br>
-
-                <label for="lname">Last Name:</label>
-                <input type="text" name="lname" id="lname" required /><br>
-
-                <input type="submit" value="Submit">
-            </form>
+        <div class="tips">
+            <strong>💡 เคล็ดลับสำหรับนักท่องเที่ยว:</strong><br>
+            {{ attraction.tips }}
         </div>
 
-        <div class="links">
-            <h3>Quick Links:</h3>
+        <div class="navigation">
+            <h3>เมนูอื่นๆ</h3>
             <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/blog">Blog</a></li>
-                <li><a href="/user/John/25">Example User Profile</a></li>
-                <li><a href="/api/data">API Data (JSON)</a></li>
-                <li><a href="/set-cookie">Set Cookie Example</a></li>
-                <li><a href="/login-success">Login Example</a></li>
+                <li><a href="/">🏠 หน้าแรก</a></li>
+                <li><a href="/tech">💻 เทคโนโลยีที่สนใจ</a></li>
+                <li><a href="/myid">🎓 รหัสนักศึกษา</a></li>
+                <li><a href="/draw/5">✈️ Draw</a></li>
             </ul>
         </div>
     </div>
 </body>
+
 </html>
